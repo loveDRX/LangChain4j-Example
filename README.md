@@ -14,7 +14,7 @@
 - Maven 3.6 或更高版本
 - 有效的AI平台API密钥
 
-###📁 项目结构   
+### 📁 项目结构   
 🎯 src/main/java/com/ai/demo/    
 ├── ⚙️ config/           # 配置类  
 ├── 🌐 controller/       # REST控制器   
@@ -23,14 +23,12 @@
 ├── 🛠️ util/            # 工具类   
 └── 🚀 Application.java # 启动类
 
-##📄 许可证
+## 📄 许可证
 本项目基于 Apache License 2.0 许可证开源。
 
-##🙏 致谢
-LangChain4j - 优秀的Java版LangChain实现
-
-Spring Boot - 现代化Java开发框架
-
+## 🙏 致谢
+LangChain4j - 优秀的Java版LangChain实现   
+Spring Boot - 现代化Java开发框架   
 硅基流动 & 千问AI - 提供的AI能力支持
 
 如果这个项目对您有帮助，请给个⭐Star支持一下！
