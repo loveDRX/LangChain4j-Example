@@ -1,5 +1,6 @@
 ## 📖 项目介绍
 本项目是为Java程序员设计的AI开发学习Demo，基于**LangChain4j**和**SpringBoot3**框架，集成了多个主流AI平台API。通过实际可运行的代码示例，帮助Java开发者快速上手AI应用开发。
+持续更新中...
 
 ### 🌟 核心特性
 - 🚀 **现代化技术栈**: SpringBoot 3.x + Java 17 + LangChain4j
@@ -22,6 +23,7 @@
 ├── 📊 model/           # 数据模型   
 ├── 🛠️ util/            # 工具类   
 └── 🚀 Application.java # 启动类
+
 
 ## 📄 许可证
 本项目基于 Apache License 2.0 许可证开源。

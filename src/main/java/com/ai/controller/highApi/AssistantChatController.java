@@ -1,11 +1,9 @@
 package com.ai.controller.highApi;
 
 import cn.hutool.core.collection.ListUtil;
-import com.ai.assistant.Assistant;
-import com.ai.assistant.HelloAssistant;
-import com.ai.assistant.MemoryAssistant;
-import com.ai.assistant.ToolAssistant;
+import com.ai.assistant.*;
 import com.ai.bo.CatBO;
+import com.ai.enums.Sentiment;
 import com.ai.tools.DateTool;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
@@ -51,6 +49,8 @@ public class AssistantChatController {
     private ToolAssistant toolAssistant;
     @Autowired
     private MemoryAssistant memoryAssistant;
+    @Autowired
+    private SentimentAssistant sentimentAssistant;
 
     @GetMapping("prompt")
     public String prompt(@RequestParam String prompt) {
@@ -154,6 +154,19 @@ public class AssistantChatController {
     public String chatWithMemory(@RequestParam String id,@RequestParam String prompt) {
         return memoryAssistant.chatWithMemory(id,prompt);
     }
+
+    /**
+     * 区分情绪
+     *
+     */
+    @GetMapping("analyzeSentimentOf")
+    public String analyzeSentimentOf(@RequestParam String prompt) {
+        Sentiment sentiment = sentimentAssistant.analyzeSentimentOf(prompt);
+        boolean positive = sentimentAssistant.isPositive(prompt);
+        System.out.println( positive);
+        return sentiment.toString();
+    }
+
 
 
     /**
