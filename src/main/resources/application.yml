@@ -1,0 +1,13 @@
+spring:
+  profiles:
+    active: local
+
+# 设置响应的字符编码，避免流式返回输出乱码
+server:
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true  # 注意：这里应该是 force，不是 encoded
+      force-response: true  # 可选：强制响应编码
+
