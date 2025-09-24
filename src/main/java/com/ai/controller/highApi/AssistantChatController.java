@@ -3,9 +3,9 @@ package com.ai.controller.highApi;
 import cn.hutool.core.collection.ListUtil;
 import com.ai.assistant.Assistant;
 import com.ai.assistant.HelloAssistant;
+import com.ai.assistant.MemoryAssistant;
 import com.ai.assistant.ToolAssistant;
 import com.ai.bo.CatBO;
-import com.ai.service.AiService;
 import com.ai.tools.DateTool;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
@@ -32,7 +32,7 @@ import java.util.Base64;
 import java.util.List;
 
 /**
- * 普通聊天
+ * highApi-demo
  */
 @RequestMapping("assistantChat")
 @RestController
@@ -42,8 +42,6 @@ public class AssistantChatController {
     private ChatModel chatModel;
     @Resource(name = "qwenWanxV1")
     private ImageModel imageModel;
-    @Autowired
-    private AiService aiService;
 
     @Autowired
     private Assistant assistant;
@@ -51,6 +49,8 @@ public class AssistantChatController {
     private HelloAssistant helloAssistant;
     @Autowired
     private ToolAssistant toolAssistant;
+    @Autowired
+    private MemoryAssistant memoryAssistant;
 
     @GetMapping("prompt")
     public String prompt(@RequestParam String prompt) {
@@ -84,7 +84,7 @@ public class AssistantChatController {
     }
 
     /**
-     * 列举最受欢迎的3种猫
+     * 泛型返回-list
      *
      * @param name
      * @param prompt
@@ -144,6 +144,15 @@ public class AssistantChatController {
     @GetMapping("chatWithTool")
     public String chatWithTool(@RequestParam String prompt) {
         return toolAssistant.chatWithTool(prompt);
+    }
+
+    /**
+     * 带记忆的回答
+     *
+     */
+    @GetMapping("chatWithMemory")
+    public String chatWithMemory(@RequestParam String id,@RequestParam String prompt) {
+        return memoryAssistant.chatWithMemory(id,prompt);
     }
 
 

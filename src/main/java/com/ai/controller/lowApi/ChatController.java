@@ -1,7 +1,6 @@
 package com.ai.controller.lowApi;
 
 import cn.hutool.core.collection.ListUtil;
-import com.ai.service.AiService;
 import com.ai.tools.DateTool;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import dev.langchain4j.agent.tool.ToolSpecification;
@@ -14,7 +13,6 @@ import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.image.ImageModel;
 import dev.langchain4j.model.output.Response;
 import jakarta.annotation.Resource;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -33,8 +31,6 @@ public class ChatController {
     private ChatModel chatModel;
     @Resource(name = "qwenWanxV1")
     private ImageModel imageModel;
-    @Autowired
-    private AiService aiService;
 
     @GetMapping("prompt")
     public String chat(@RequestParam String prompt) {
@@ -42,11 +38,6 @@ public class ChatController {
         return chat;
     }
 
-    @GetMapping("prompt2")
-    public String chat2(@RequestParam String prompt) {
-        String chat = aiService.chat(prompt);
-        return chat;
-    }
 
     /**
      *
