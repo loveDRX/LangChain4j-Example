@@ -1,0 +1,11 @@
+logging:
+  level:
+    dev:
+      langchain4j: DEBUG
+
+
+llm:
+  qwen:
+    api-key: 换成你的
+  zhipu:
+    api-key: sk-换成你的
