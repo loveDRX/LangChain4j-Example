@@ -3,7 +3,6 @@ package com.ai.config;
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
 import dev.langchain4j.data.segment.TextSegment;
-import dev.langchain4j.model.embedding.onnx.allminilml6v2.AllMiniLmL6V2EmbeddingModel;
 import dev.langchain4j.model.embedding.onnx.bgesmallenv15q.BgeSmallEnV15QuantizedEmbeddingModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
@@ -20,6 +19,10 @@ import java.util.List;
 @Configuration
 public class ContentRetrieverConfig {
 
+    /**
+     * 注意“模型不一致”的情况
+     * @return
+     */
     @Bean("selfContentRetriever")
     public ContentRetriever contentRetriever(){
         ClassPathResource resource = new ClassPathResource("rag/easy-rag-doc.txt");
@@ -37,7 +40,8 @@ public class ContentRetrieverConfig {
         }
         //构造检索
         return EmbeddingStoreContentRetriever.builder()
-                .embeddingModel(new AllMiniLmL6V2EmbeddingModel())
+                .embeddingModel(new BgeSmallEnV15QuantizedEmbeddingModel())
+//                .embeddingModel(new AllMiniLmL6V2EmbeddingModel())
                 .embeddingStore(embeddingStore)
                 .build();
     }
