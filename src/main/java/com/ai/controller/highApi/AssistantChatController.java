@@ -204,7 +204,7 @@ public class AssistantChatController {
     }
 
     /**
-     * 图片理解
+     * 图片理解1
      *
      * @param file
      */
@@ -224,6 +224,20 @@ public class AssistantChatController {
         ChatResponse chatResponse = chatModel.chat(userMessage);
         System.out.println(chatResponse.aiMessage().text());
     }
+
+    /**
+     * 图片理解2
+     *
+     */
+//    @PostMapping("imageUnderstand2")
+//    public void imageUnderstand2() {
+//        UserMessage userMessage = UserMessage.from(
+//                TextContent.from("请为我简单的描述下这张图片"),
+//                ImageContent.from("")
+//        );
+//
+//        imageModel.generate(userMessage)
+//    }
 
 
     /**
