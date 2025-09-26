@@ -15,7 +15,7 @@ public class RagController {
     private RagAssistant ragAssistant;
 
     /**
-     * 带easy知识库的聊天
+     * 带知识库的聊天
      * @param prompt
      * @return
      */

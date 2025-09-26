@@ -22,6 +22,27 @@ import java.util.List;
 public class ContentRetrieverConfig {
 
     /**
+     * 简单rag
+     * @return
+     */
+//    @Bean("selfEasyContentRetriever")
+    public ContentRetriever selfEasyContentRetriever(){
+        ClassPathResource resource = new ClassPathResource("rag/easy-rag-doc.txt");
+        InMemoryEmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
+        try {
+            File file = resource.getFile();
+            List<Document> documents = FileSystemDocumentLoader.loadDocuments(file.getParent(),new ApacheTikaDocumentParser());
+            //pom里的本地模型会被spi读取到,此处会报错,可以移除模型依赖 如langchain4j-embeddings-all-minilm-l6-v2
+            EmbeddingStoreIngestor.ingest(documents, embeddingStore);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return EmbeddingStoreContentRetriever.from(embeddingStore);
+    }
+
+
+    /**
+     * 中等难度rag
      * 注意“模型不一致”的情况
      * @return
      */
