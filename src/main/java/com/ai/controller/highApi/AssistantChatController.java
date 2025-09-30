@@ -148,7 +148,6 @@ public class AssistantChatController {
 
     /**
      * 带记忆的回答
-     *
      */
     @GetMapping("chatWithMemory")
     public String chatWithMemory(@RequestParam String id,@RequestParam String prompt) {

@@ -5,9 +5,10 @@ import dev.langchain4j.service.spring.AiServiceWiringMode;
 
 @AiService(wiringMode = AiServiceWiringMode.EXPLICIT,chatModel = "qwenMax",
         streamingChatModel = "qwenMaxStream",contentRetriever = "selfContentRetriever")
-public interface RagAssistant {
+public interface EasyRagAssistant {
 
     /**
+     * 这种方式能自动将用户的问题转为向量后查询返回,但是有时需要判断知识库的返回?
      * @param userMessage
      * @return
      */
