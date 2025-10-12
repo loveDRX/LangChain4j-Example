@@ -3,8 +3,11 @@ package com.ai.assistant;
 import dev.langchain4j.service.spring.AiService;
 import dev.langchain4j.service.spring.AiServiceWiringMode;
 
+/**
+ * easy rag
+ */
 @AiService(wiringMode = AiServiceWiringMode.EXPLICIT,chatModel = "qwenMax",
-        streamingChatModel = "qwenMaxStream",contentRetriever = "selfContentRetriever")
+        streamingChatModel = "qwenMaxStream",contentRetriever = "contentRetriever")
 public interface EasyRagAssistant {
 
     /**

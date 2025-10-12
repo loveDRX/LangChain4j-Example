@@ -1,8 +1,6 @@
 package com.ai.assistant;
 
 import com.ai.bo.CatBO;
-import com.ai.pojo.Cat;
-import com.alibaba.fastjson2.JSONObject;
 import dev.langchain4j.service.Result;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -13,6 +11,9 @@ import reactor.core.publisher.Flux;
 
 import java.util.List;
 
+/**
+ * 接口的多种用法demo
+ */
 @AiService(wiringMode = AiServiceWiringMode.EXPLICIT,chatModel = "qwenMax",streamingChatModel = "qwenMaxStream")
 public interface Assistant {
 
@@ -65,4 +66,6 @@ public interface Assistant {
     @SystemMessage("你的名字是{{name}},是一个女性猫咪爱好者,熟悉猫的一切知识,只回答中文问题,非中文问题让用户重新输入中文")
     @UserMessage("将回答转为json格式:{{it}}")
     String chatV10(@V("name") String name1, @V("it") String it1);
+
+    String answerQuestion(@UserMessage String question, @V("context") String context);
 }
