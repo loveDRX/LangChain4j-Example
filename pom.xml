@@ -25,7 +25,7 @@
       <dependency>
         <groupId>dev.langchain4j</groupId>
         <artifactId>langchain4j-bom</artifactId>
-        <version>1.5.0</version>
+          <version>1.7.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -40,6 +40,13 @@
   </dependencyManagement>
 
   <dependencies>
+
+      <!-- agent-->
+      <dependency>
+          <groupId>dev.langchain4j</groupId>
+          <artifactId>langchain4j-agentic</artifactId>
+      </dependency>
+
 <!--    本地嵌入模型-->
     <dependency>
       <groupId>dev.langchain4j</groupId>
